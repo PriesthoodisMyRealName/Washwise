@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Washwise — Laundromat Tracking</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="auth-app">
+    <div id="view-auth" class="view active"></div>
+  </div>
+
+  <div id="main-app" class="hidden">
+    <nav class="nav">
+      <div class="nav-inner">
+        <h1 class="nav-title">Washwise</h1>
+        <span class="nav-subtitle">Laundromat Order &amp; Pickup Tracking</span>
+        <div class="nav-links">
+          <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+          <button class="nav-btn" data-view="orders">Orders</button>
+          <button class="nav-btn" data-view="customers">Customers</button>
+        </div>
+        <div class="nav-user">
+          <span id="user-name"></span>
+          <button class="nav-btn" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="app">
+      <div id="view-dashboard" class="view active"></div>
+      <div id="view-orders" class="view"></div>
+      <div id="view-customers" class="view"></div>
+    </main>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 id="modal-title"></h2>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
